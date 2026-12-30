@@ -156,7 +156,8 @@
       showToast('该合同暂无附件', 'warning');
       return;
     }
-    window.open('/api/file/download/' + url.split('/').pop(), '_blank');
+    const fname = url.split('/').pop();
+    window.downloadAuthFile('/api/file/download/' + fname, fname);
   }
 
   function uploadFile(file) {
@@ -169,7 +170,7 @@
   }
 
   function exportCsv() {
-    window.open('/api/export/contracts', '_blank');
+    window.downloadAuthFile('/api/export/contracts', 'contracts.csv');
   }
 
   function bind() {

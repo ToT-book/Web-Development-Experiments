@@ -222,7 +222,7 @@
   }
 
   function exportCsv() {
-    window.open('/api/export/shops', '_blank');
+    window.downloadAuthFile('/api/export/shops', 'shops.csv');
   }
 
   function uploadLogo(file) {

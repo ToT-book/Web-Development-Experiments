@@ -135,6 +135,32 @@
     });
   }
 
+  // ---------- 带鉴权令牌的文件下载（Axios Blob） ----------
+  // 说明：后端导出/附件接口受 JWT 拦截器保护，window.open 不会携带 Authorization 头会返回 401；
+  // 改用 axios 携带 token 请求 Blob，再通过临时 <a download> 触发浏览器保存，错误提示复用上方响应拦截器。
+  function downloadAuthFile(url, filename) {
+    return api.get(url, { responseType: 'blob', timeout: 30000 })
+      .then(function (blob) {
+        if (!blob || blob.size === 0) {
+          showToast('文件内容为空，下载取消', 'warning');
+          return;
+        }
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objUrl;
+        a.download = filename || 'download';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(objUrl);
+        }, 1500);
+      })
+      .catch(function () {
+        // 错误提示已在响应拦截器中统一处理
+      });
+  }
+
   // 暴露到全局
   window.api = api;
   window.showToast = showToast;
@@ -145,4 +171,5 @@
   window.esc = esc;
   window.getToken = getToken;
   window.setToken = setToken;
+  window.downloadAuthFile = downloadAuthFile;
 })(window);
