@@ -15,7 +15,9 @@ if not exist "target\mall-shop-mybatis-backend-1.0.0.jar" (
 )
 
 echo [1/2] Starting backend (port 8080) ...
-start "mall-shop-mybatis-backend" cmd /k "%USERPROFILE%\.jdks\openjdk-25.0.1\bin\java.exe -jar target\mall-shop-mybatis-backend-1.0.0.jar"
+set "JAVA_EXE=java"
+if exist "%USERPROFILE%\.jdks\openjdk-25.0.1\bin\java.exe" set "JAVA_EXE=%USERPROFILE%\.jdks\openjdk-25.0.1\bin\java.exe"
+start "mall-shop-mybatis-backend" cmd /k ""%JAVA_EXE%" -jar target\mall-shop-mybatis-backend-1.0.0.jar"
 
 echo       Waiting for backend to start (about 15s) ...
 timeout /t 15 /nobreak >nul

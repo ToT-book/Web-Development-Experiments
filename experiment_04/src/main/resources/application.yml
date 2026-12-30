@@ -15,7 +15,7 @@ spring:
     # createDatabaseIfNotExist=true：数据库不存在时自动创建 mall_shop 库
     url: jdbc:mysql://localhost:3306/mall_shop?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
-    password: "123456"
+    password: "your_mysql_password"
 
   # ---- JPA / Hibernate 配置 ----
   jpa:

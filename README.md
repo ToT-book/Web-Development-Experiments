@@ -1,110 +1,71 @@
-# Web 开发技术 · 实验源码
+# 《Web开发技术》课程实验源码
 
-《Web 开发技术》课程六个实验的完整源码，不含实验报告。
+本仓库包含《Web开发技术》六个实验的完整、可运行工程源码（附录对应源码即本仓库各工程代码）。
 
 ## 目录与实验对应
 
-| 目录 | 实验名称 | 技术栈 |
-|------|---------|--------|
-| `experiment_01` | AI 前端开发实践 —— 风尚服装商城 | HTML5 + CSS3 + JavaScript（原生，无框架） |
-| `experiment_02` | HTML + CSS + JavaScript 实践 —— 仿智能学院网站 | HTML5 + CSS3 + JavaScript（原生，无框架） |
-| `experiment_03` | Vue 3 前端开发 —— 商场店铺管理系统 | Vue 3 + Element Plus + Vite + Axios |
-| `experiment_04` | Spring Boot 实践 | Spring Boot 3.5 + Spring Data JPA + MySQL 8 |
-| `experiment_05` | MyBatis 实践 | Spring Boot 3.5 + MyBatis 3.0 + MySQL 8 |
-| `experiment_06` | 综合实践 | Spring Boot 3.5 + MyBatis + 原生前端 + Axios |
+| 目录 | 实验名称 | 主题与技术栈 | 默认端口 |
+|------|---------|--------------|---------|
+| `experiment_01` | 实验一 AI工具前端开发实践 | 风尚服装商城：HTML5 + CSS3 + 原生 JavaScript | 8001（或直接打开 HTML） |
+| `experiment_02` | 实验二 Html+CSS+Javascript实践 | 仿智能学院网站：HTML5 + CSS3 + 原生 JavaScript（无 UI 库） | 8002（或直接打开 HTML） |
+| `experiment_03` | 实验三 Web UI框架实践 | 商场店铺管理系统：Vue 3 + Element Plus + Vite + Axios | 5173 |
+| `experiment_04` | 实验四 Spring Boot实践 | Spring Boot 3.5 + Spring Data JPA + MySQL 8 + JWT | 8080 |
+| `experiment_05` | 实验五 MyBatis实践 | Spring Boot 3.5 + MyBatis 3.0.4 + MySQL 8 + JWT | 8080 |
+| `experiment_06` | 实验六 综合实践 | Spring Boot 3.5 + MyBatis + 原生 HTML/CSS/JS + Axios（后端托管前端） | 8086 |
 
-## 各实验说明
+## 运行环境要求
 
-### experiment_01 —— 风尚服装商城（纯前端）
+- JDK 17 及以上（`pom.xml` 编译目标为 Java 17）
+- Maven 3.6+（也可用 IDEA 内置 Maven）
+- MySQL 8（本地 3306 端口，仅实验四、五、六需要）
+- Node.js 18+（仅实验三需要）
 
-原生 HTML/CSS/JS 实现的服装商城单页应用。
+## 快速运行指南
 
-- 商品分类导航、名称搜索（防抖）、尺码/颜色/价格区间筛选、5 种排序
-- 表格视图与卡片视图切换
-- 商品详情弹窗（选尺码、颜色后加购）、购物车面板、收藏面板
-- 购物车与库存双向联动（加购扣减、删除退回、售罄禁用）
-- 限时秒杀（折扣价 + 实时倒计时 + 库存进度条）
-- 品牌故事、用户评价、帮助中心 FAQ 折叠
-- 淘宝式右侧悬浮栏（下载桌面端、购物车、官方客服、意见反馈、回到顶部）
-- 深色模式（CSS 变量）、移动端响应式适配、无障碍（ARIA）
-- 登录/注册弹窗，默认游客可浏览与加购，结算时要求登录
-- localStorage 持久化（购物车、收藏、库存、主题、用户）
+### 实验一、实验二（纯前端，零依赖）
+直接用浏览器打开各目录下的 `index.html` 即可运行；也可在目录内执行 `python -m http.server 8001`（实验二用 8002）后浏览器访问。
 
-**运行**：直接用浏览器打开 `index.html`，或 `python -m http.server 8001` 后访问 `http://localhost:8001`。
-
-### experiment_02 —— 仿智能学院网站（纯前端）
-
-原生 HTML/CSS/JS 实现的学院主页。
-
-- 二级水平下拉导航菜单（8 个主导航项，共 35 个子项）
-- 大轮播图（3 张，自动播放 + 圆点指示器 + 悬停暂停）与迷你轮播图
-- 快速导航下拉框（锚点跳转 + 打开登录弹窗）
-- 登录弹窗（学号/密码/验证码 + 完整表单校验）
-- 返回顶部按钮、新闻表格、底部图片导航、页脚三栏
-
-**运行**：直接用浏览器打开 `index.html`，或 `python -m http.server 8002` 后访问 `http://localhost:8002`。
-
-### experiment_03 —— 商场店铺管理系统（Vue 3 前端）
-
-Vue 3 + Element Plus 单页应用，四个视图：工作台、店铺管理、合同管理、数据统计。
-
-- 登录/注册（JWT 令牌 + localStorage）
-- 工作台：轮播图、4 个统计卡片、快捷操作、系统公告时间线
-- 店铺管理：搜索筛选、表格、分页、新增/编辑弹窗、删除确认
-- 合同管理、数据统计（楼层分布、经营状态占比）
-- 前端 Mock 兜底：后端未启动时自动使用内置演示数据
-
-**运行**：
+### 实验三（Vue 3 前端，可独立运行）
+进入 `experiment_03` 目录：
 ```bash
 npm install
-npm run dev      # 访问 http://localhost:5173
+npm run dev
 ```
-接口代理到 `http://localhost:8080`（实验四/五的后端）。
+浏览器访问 `http://localhost:5173`。
+- **独立演示**：不启动后端时，前端会自动切换到内置 Mock 数据（`src/mock.js`），所有页面与增删改查均可演示（数据在内存中，刷新页面重置）。
+- **前后端联调**：先启动实验四或实验五的后端（占用 8080 端口），再启动 `npm run dev`，前端通过 Vite 代理请求真实接口；后端不可达时会自动回退到 Mock。
 
-### experiment_04 —— Spring Boot + JPA
+### 实验四（Spring Boot + JPA）
+1. **修改数据库密码**：打开 `src/main/resources/application.yml`，把 `spring.datasource.password` 的 `"your_mysql_password"` 改成你本机 MySQL 的 root 密码（数据库名 `mall_shop` 会自动创建）。
+2. 打包并启动：
+```bash
+mvn clean package -DskipTests
+java -jar target/mall-shop-backend-1.0.0.jar
+```
+也可先执行 `mvn clean package -DskipTests` 生成 jar 后，双击 `start-all.bat`（会自动启动 8080 后端并调用相邻目录的实验三前端）。
 
-后端数据存储层使用 Spring Data JPA。
+### 实验五（Spring Boot + MyBatis）
+与实验四相同：
+1. 修改 `src/main/resources/application.yml` 中的数据库密码（数据库名 `mall_mybatis` 会自动创建，表结构与种子数据由 `schema.sql`、`data.sql` 自动初始化）。
+2. 执行 `mvn clean package -DskipTests` 后运行 `java -jar target/mall-shop-mybatis-backend-1.0.0.jar`，或双击 `start-all.bat`。
+3. 前端同样使用实验三（Vite 5173 代理到 8080）。
 
-- 分层架构：Controller → Service → Repository → Entity
-- JPA 对象关系映射 + Specification 动态分页查询
-- 统一响应 `Result` + 全局异常处理 + 参数校验
-- 文件上传下载（UUID 重命名 + 路径穿越防护）
-- AOP 日志切面、统计聚合接口
-- 登录鉴权（JWT + 拦截器）、密码 BCrypt 加密
+> 注意：实验四与实验五都使用 8080 端口，不能同时启动。
 
-**运行**：`mvn clean package -DskipTests` 后 `java -jar target/mall-shop-backend-1.0.0.jar`，或双击 `start-all.bat`。
+### 实验六（综合实践，自带前端）
+1. 修改 `src/main/resources/application.yml` 中的数据库密码（数据库名 `mall_exp06`）。
+2. 打包并启动：
+```bash
+mvn clean package -DskipTests
+java -jar target/mall-comprehensive-backend-1.0.0.jar
+```
+3. 浏览器直接访问 `http://localhost:8086`（前端页面在 `src/main/resources/static/` 下，由 Spring Boot 直接提供，无需单独启动 npm）。
 
-### experiment_05 —— Spring Boot + MyBatis
+## 默认账号与配置说明
 
-在实验四基础上将持久层换为 MyBatis。
-
-- **接口方式开发**：`ShopMapper` 接口 + `ShopMapper.xml`（SQL 与 Java 分离）
-- **注解方式开发**：`ContractMapper` 的 `@Select/@Insert/@Update/@Delete`
-- **动态 SQL**：`<where>` / `<if>` / `<set>` / `<foreach>`
-- `schema.sql` + `data.sql` + `createDatabaseIfNotExist` 启动自动建库建表
-- 其余横切能力与实验四一致（AOP、统一响应、文件上传、登录鉴权）
-
-**运行**：`mvn clean package -DskipTests` 后启动，或双击 `start-all.bat`（端口 8080）。
-
-### experiment_06 —— 综合实践
-
-后端同实验五，前端用**原生 HTML/CSS/JS 完全重写**（不使用 Vue/Element Plus），放在 Spring Boot 的 `static` 目录由后端直接提供。
-
-- 原生实现表格、分页、模态框、日期选择、文件上传、轮播图
-- Axios 负责前后端数据交换（请求拦截带令牌、响应 401 自动登出）
-- 拓展：批量删除（`<foreach>`）、CSV 导出（UTF-8 BOM）
-
-**运行**：`mvn clean package -DskipTests` 后启动，访问 `http://localhost:8086`（端口 8086，数据库 `mall_exp06`）。
-
-默认测试账号：`admin` / `123456`
-
-## 说明
-
-- 各实验目录互相独立，可单独运行
-- 实验四、五共用实验三的前端（`experiment_03`），端口 8080；实验六自带前端，端口 8086
-- 依赖目录（`node_modules`、`target`）与构建产物已排除，需按上面命令自行安装/构建
-
-## 安全提示
-
-`application.yml` 中的数据库账号密码（`root` / `123456`）是**本地开发环境配置**，仅用于本机 MySQL 调试。
-部署到任何真实环境前请改为环境变量或修改为实际凭据，不要沿用示例密码。
+- 实验三 ~ 实验六默认管理员账号：`admin`，密码：`123456`（`admin` / `123456`）。
+  - 实验三在未连后端时由 `src/mock.js` 校验该账号；连接后端时由后端校验。
+  - 后端默认账号仅在用户表为空时由 `DataInitializer` 自动写入（BCrypt 加密存储）。如果你本地已用旧密码初始化过同名数据库，请使用原密码登录或清空该库重新初始化。
+- `application.yml` 中的数据库密码已脱敏为占位符 `"your_mysql_password"`，下载后需改为自己的 MySQL 密码再重新打包运行。
+- `uploads/` 为运行时自动生成的文件上传目录，仓库已忽略其中的上传文件。
+- 依赖目录（`node_modules`、`.npm-cache`）与构建产物（`target`、`dist`）不纳入版本控制。
