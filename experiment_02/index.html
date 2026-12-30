@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人工智能与数据科学学院 - 河北工业大学</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 顶部区域（Logo + 搜索 + 下拉列表导航） -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-area">
+        <img src="picture/yuanhui.png" alt="河北工业大学AI学院" class="logo">
+        <div class="logo-text">
+          <h1>人工智能与数据科学学院</h1>
+          <p>SCHOOL OF ARTIFICIAL INTELLIGENCE</p>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <form class="search-box" onsubmit="return false;">
+          <input type="text" placeholder="请输入关键字">
+          <button type="submit">🔍</button>
+        </form>
+        
+        <!-- 下拉列表导航 -->
+        <div class="dropdown-nav">
+          <select id="quickNav">
+            <option value="">快速导航</option>
+            <option value="news">学院新闻</option>
+            <option value="notice">通知公告</option>
+            <option value="login">用户登录</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主导航及二级导航 -->
+  <nav class="main-nav">
+    <div class="container nav-list">
+      <div class="nav-item"><a href="#">首页</a></div>
+      
+      <div class="nav-item has-sub">
+        <a href="#">学院概况</a>
+        <ul class="submenu">
+          <li><a href="#">学院简介</a></li>
+          <li><a href="#">历史沿革</a></li>
+          <li><a href="#">学院领导</a></li>
+          <li><a href="#">学科介绍</a></li>
+          <li><a href="#">机构设置</a></li>
+          <li><a href="#">系部设置</a></li>
+          <li><a href="#">学院标识</a></li>
+          <li><a href="#">联系我们</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-item has-sub">
+        <a href="#">师资队伍</a>
+        <ul class="submenu">
+          <li><a href="#">师资概况</a></li>
+          <li><a href="#">教师名录</a></li>
+          <li><a href="#">导师信息</a></li>
+          <li><a href="#">人才招聘</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-item has-sub">
+        <a href="#">科学研究</a>
+        <ul class="submenu">
+          <li><a href="#">科研平台</a></li>
+          <li><a href="#">学科团队</a></li>
+          <li><a href="#">科研方向</a></li>
+          <li><a href="#">科研成果</a></li>
+          <li><a href="#">学术交流</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-item has-sub">
+        <a href="#">人才培养</a>
+        <ul class="submenu">
+          <li><a href="#">本科生培养</a></li>
+          <li><a href="#">研究生培养</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-item has-sub">
+        <a href="#">团学工作</a>
+        <ul class="submenu">
+          <li><a href="#">创新创业</a></li>
+          <li><a href="#">社会实践</a></li>
+          <li><a href="#">评奖评优</a></li>
+          <li><a href="#">资助政策</a></li>
+          <li><a href="#">就业信息</a></li>
+          <li><a href="#">就业报告</a></li>
+          <li><a href="#">学生风采</a></li>
+          <li><a href="#">志愿服务</a></li>
+          <li><a href="#">学生活动</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-item has-sub">
+        <a href="#">党建工会</a>
+        <ul class="submenu">
+          <li><a href="#">组织概况</a></li>
+          <li><a href="#">党员教育</a></li>
+          <li><a href="#">两学一做</a></li>
+          <li><a href="#">支部风采</a></li>
+          <li><a href="#">党员风采</a></li>
+          <li><a href="#">工会之声</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-item has-sub">
+        <a href="#">合作交流</a>
+        <ul class="submenu">
+          <li><a href="#">校企合作</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-item">
+        <a href="#" id="navLogin">登录</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 大图片轮播图（3张） -->
+  <section class="hero-carousel">
+    <div class="hero-slides">
+      <div class="hero-slide active"><img src="picture/zhuye1.png" alt="轮播图1"></div>
+      <div class="hero-slide"><img src="picture/zhuye2.png" alt="轮播图2"></div>
+      <div class="hero-slide"><img src="picture/zhuye3.png" alt="轮播图3"></div>
+    </div>
+    <ul class="hero-dots"></ul>
+  </section>
+
+  <!-- 主体内容 -->
+  <main class="container main-content">
+    <div class="section-top-line"></div>
+
+    <!-- 学院新闻-->
+    <section class="news-section" id="news">
+      <div class="section-header">
+        <h2>学院新闻</h2>
+        <a href="#" class="more">查看更多</a>
+      </div>
+      
+      <div class="news-layout">
+        <!-- 左侧小轮播图 -->
+        <div class="mini-carousel">
+          <div class="mini-slides">
+            <div class="mini-slide active">
+              <img src="picture/xinwen1.png" alt="新闻1">
+              <div class="mini-caption">河北工业大学刘晶团队“理数融合”路线：为大国重器...</div>
+            </div>
+            <div class="mini-slide">
+              <img src="picture/xinwen2.png" alt="新闻2">
+              <div class="mini-caption">我院学子在2026年中国大学生计算机设计大赛中荣获佳绩</div>
+            </div>
+            <div class="mini-slide">
+              <img src="picture/xinwen3.png" alt="新闻3">
+              <div class="mini-caption">人工智能与数据科学学院举办青年教师教学竞赛</div>
+            </div>
+            <div class="mini-slide">
+              <img src="picture/xinwen4.png" alt="新闻4">
+              <div class="mini-caption">关于举办“智能驱动·数据赋能”学术论坛的通知</div>
+            </div>
+          </div>
+          <ul class="mini-dots"></ul>
+        </div>
+
+        <!-- 右侧新闻列表 -->
+        <div class="news-table-container">
+          <table class="news-table">
+            <tbody>
+              <tr>
+                <td class="title"><a href="#">学院与中国移动系统集成应用创新部签约“党建和创”协议</a></td>
+              </tr>
+              <tr>
+                <td class="title"><a href="#">喜报 | 我院五位老师入选2026爱思唯尔全球前2%顶尖科学家榜单</a></td>
+                <td class="date">2026-10-12</td>
+              </tr>
+              <tr>
+                <td class="title"><a href="#">锤炼表达本领 展现风采担当——我院文化中心开展口才与发音演讲培训</a></td>
+                <td class="date">2026-09-18</td>
+              </tr>
+              <tr>
+                <td class="title"><a href="#">深耕党课育人 筑牢信仰根基 | 智能学院开展系列专题党课教育培训</a></td>
+                <td class="date">2026-07-09</td>
+              </tr>
+              <tr>
+                <td class="title"><a href="#">党建引领智港赋能 校企携手共促发展 ——学院党委与天津港欧亚集装箱公司开展党建共...</a></td>
+                <td class="date">2026-07-09</td>
+              </tr>
+              <tr>
+                <td class="title"><a href="#">转发河北省科学技术厅官方公众号报道《仿人视觉赋能光伏质检 河北工大牵头区域创新发...</a></td>
+                <td class="date">2026-06-16</td>
+              </tr>
+              <tr>
+                <td class="title"><a href="#">信创协会为校企合作搭桥 —— 智能学院与天大求实共探AI+光伏成果转化新路径</a></td>
+                <td class="date">2026-06-16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-line"></div>
+
+    <!--通知公告 & 党建工会 -->
+    <div class="bottom-columns" id="notice">
+      <section class="half-section">
+        <div class="section-header">
+          <h2>通知公告</h2>
+          <a href="#" class="more">查看更多</a>
+        </div>
+        <table class="list-table">
+          <tbody>
+            <tr><td class="title"><a href="#">人工智能与数据科学学院2027年接收...</a></td><td class="date">2026-09-09</td></tr>
+            <tr><td class="title"><a href="#">本科教材选用信息及审查结果公示(20...</a></td><td class="date">2026-07-10</td></tr>
+            <tr><td class="title"><a href="#">人工智能与数据科学学院2026年博士...</a></td><td class="date">2026-05-29</td></tr>
+            <tr><td class="title"><a href="#">人工智能与数据科学学院2026年博士...</a></td><td class="date">2026-05-19</td></tr>
+            <tr><td class="title"><a href="#">人工智能与数据科学学院2026年博士...</a></td><td class="date">2026-04-23</td></tr>
+            <tr><td class="title"><a href="#">人工智能与数据科学学院2026年博士...</a></td><td class="date">2026-04-15</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="half-section">
+        <div class="section-header">
+          <h2>党建工会</h2>
+          <a href="#" class="more">查看更多</a>
+        </div>
+        <table class="list-table">
+          <tbody>
+            <tr><td class="title"><a href="#">智能学院召开党委扩大会议暨党支部书记...</a></td><td class="date">2026-03-16</td></tr>
+            <tr><td class="title"><a href="#">智能科技赋能未来 创新党建引领发展</a></td><td class="date">2024-05-06</td></tr>
+            <tr><td class="title"><a href="#">“雄安数城探智慧 共筑未来新篇章” ...</a></td><td class="date">2024-04-26</td></tr>
+            <tr><td class="title"><a href="#">智能学院召开党建“双创”工作推动会</a></td><td class="date">2022-04-07</td></tr>
+            <tr><td class="title"><a href="#">产教融合深贯通，党建共建促发展——人...</a></td><td class="date">2022-02-23</td></tr>
+            <tr><td class="title"><a href="#">【媒体工大】出击抗疫 首战用我 ——...</a></td><td class="date">2022-01-25</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="section-line"></div>
+
+    <!-- 底部图片导航 -->
+    <div class="quick-links">
+      <a href="#"><img src="picture/keyan.png" alt="科研平台"></a>
+      <a href="#"><img src="picture/benkesheng.png" alt="本科生招生"></a>
+      <a href="#"><img src="picture/yanjiusheng.png" alt="研究生招生"></a>
+      <a href="#"><img src="picture/shehui.png" alt="社会实践"></a>
+      <a href="#"><img src="picture/rencai.png" alt="人才招聘"></a>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="#">河北工业大学</a>
+        <a href="#">校内办公系统</a>
+        <a href="#">内部办公网</a>
+        <a href="#">科研院</a>
+        <a href="#">本科生院</a>
+        <a href="#">康韵津沽</a>
+      </div>
+      <div class="footer-center">
+        <img src="picture/erweima.png" alt="二维码">
+      </div>
+      <div class="footer-right">
+        <p>邮箱：AI@hebut.edu.cn</p>
+        <p>地址：天津市北辰区西平道5340号</p>
+        <p>邮编：300401</p>
+        <p>访问量：4685964</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <div class="back-to-top" id="backToTop">TOP</div>
+
+  <!-- 登录弹窗 -->
+  <div class="modal-mask" id="loginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>用户登录</h3>
+        <button class="close-btn" id="closeLogin">&times;</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label>学号/工号</label>
+          <input type="text" id="username" placeholder="请输入6位学号或工号">
+          <span class="error-msg" id="err-username"></span>
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" id="password" placeholder="至少8位，须包含字母和数字">
+          <span class="error-msg" id="err-password"></span>
+        </div>
+        <div class="form-group">
+          <label>验证码</label>
+          <div class="captcha-wrap">
+            <input type="text" id="captcha" maxlength="4" placeholder="输入验证码">
+            <canvas id="captchaCanvas" width="100" height="40" title="点击刷新"></canvas>
+          </div>
+          <span class="error-msg" id="err-captcha"></span>
+        </div>
+        <button type="submit" class="submit-btn">立即登录</button>
+        <p class="login-tip" id="loginTip"></p>
+        <div class="login-extra">
+          <a href="#" id="goRegister">注册账号</a>
+          <a href="#" id="goForgotPwd">忘记密码</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商场店铺管理系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- ============ 登录 / 注册层（未登录时显示） ============ -->
+<div class="auth-layer" id="authLayer">
+  <div class="auth-card">
+    <div class="auth-title">商场店铺管理系统</div>
+    <div class="auth-tabs">
+      <span class="auth-tab active" data-mode="login">登录</span>
+      <span class="auth-tab" data-mode="register">注册</span>
+    </div>
+    <div class="auth-form">
+      <div class="auth-item">
+        <label>用户名</label>
+        <input id="auth_username" placeholder="请输入用户名" autocomplete="username">
+      </div>
+      <div class="auth-item" id="auth_nicknameItem" hidden>
+        <label>昵称</label>
+        <input id="auth_nickname" placeholder="请输入昵称（选填）">
+      </div>
+      <div class="auth-item">
+        <label>密码</label>
+        <input type="password" id="auth_password" placeholder="请输入密码" autocomplete="current-password">
+      </div>
+      <div class="auth-item" id="auth_confirmItem" hidden>
+        <label>确认密码</label>
+        <input type="password" id="auth_confirm" placeholder="请再次输入密码" autocomplete="new-password">
+      </div>
+      <div class="auth-err" id="auth_err"></div>
+      <button class="btn primary auth-btn" id="auth_submit">登 录</button>
+    </div>
+    <div class="auth-tip">默认账号：admin / 123456</div>
+  </div>
+</div>
+
+<!-- ============ 系统主界面（登录后显示） ============ -->
+<div class="layout" id="layoutRoot" hidden>
+  <!-- 左侧导航 -->
+  <aside class="aside">
+    <div class="logo">商场店铺管理系统</div>
+    <nav class="menu">
+      <a class="menu-item active" data-view="dashboard"><span class="ico">▤</span><span>工作台</span></a>
+      <a class="menu-item" data-view="shop"><span class="ico">🏪</span><span>店铺管理</span></a>
+      <a class="menu-item" data-view="contract"><span class="ico">📄</span><span>合同管理</span></a>
+      <a class="menu-item" data-view="stats"><span class="ico">📊</span><span>数据统计</span></a>
+    </nav>
+  </aside>
+
+  <!-- 右侧主内容区 -->
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h2 class="page-title" id="pageTitle">工作台</h2>
+        <span class="page-sub">商场店铺管理系统 · 综合实践</span>
+      </div>
+      <div class="page-header-right">
+        <span class="page-date" id="pageDate"></span>
+        <span class="page-user" id="pageUser"></span>
+        <button class="btn small" id="btnLogout">退出登录</button>
+      </div>
+    </header>
+
+    <!-- ============ 工作台 ============ -->
+    <section class="view" id="view-dashboard">
+      <div class="card block">
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <button class="carousel-arrow prev" id="carouselPrev">‹</button>
+          <button class="carousel-arrow next" id="carouselNext">›</button>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+      </div>
+
+      <div class="stat-row" id="statRow"></div>
+
+      <div class="row">
+        <div class="card block col-10">
+          <div class="section-title">快捷操作</div>
+          <div class="quick-actions" id="quickActions"></div>
+        </div>
+        <div class="card block col-14">
+          <div class="section-title">系统公告</div>
+          <div class="timeline" id="notices"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 店铺管理 ============ -->
+    <section class="view" id="view-shop" hidden>
+      <div class="card block">
+        <div class="search-form">
+          <label>店铺名称 <input id="s_name" placeholder="请输入店铺名称"></label>
+          <label>铺位号 <input id="s_code" placeholder="请输入铺位号"></label>
+          <label>经营状态
+            <select id="s_status">
+              <option value="">全部</option>
+              <option value="营业中">营业中</option>
+              <option value="空置">空置</option>
+              <option value="装修中">装修中</option>
+              <option value="已退租">已退租</option>
+            </select>
+          </label>
+          <button class="btn primary" id="btnSearch">查询</button>
+          <button class="btn" id="btnReset">重置</button>
+          <button class="btn success" id="btnAddShop">新增店铺</button>
+          <button class="btn danger" id="btnBatchDelete">批量删除</button>
+          <button class="btn" id="btnExportShops">导出 CSV</button>
+        </div>
+      </div>
+
+      <div class="card block">
+        <table class="table" id="shopTable">
+          <thead>
+            <tr>
+              <th style="width:44px"><input type="checkbox" id="chkAll"></th>
+              <th>店铺名称</th>
+              <th>铺位号</th>
+              <th>楼层</th>
+              <th class="num">面积（㎡）</th>
+              <th class="num">月租金（元）</th>
+              <th>经营状态</th>
+              <th>负责人</th>
+              <th>联系电话</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="shopTbody"></tbody>
+        </table>
+        <div class="pagination" id="shopPagination"></div>
+      </div>
+    </section>
+
+    <!-- ============ 合同管理 ============ -->
+    <section class="view" id="view-contract" hidden>
+      <div class="card block">
+        <div class="toolbar">
+          <span class="section-title">合同列表</span>
+          <div class="toolbar-btns">
+            <button class="btn" id="btnExportContracts">导出 CSV</button>
+            <button class="btn primary" id="btnAddContract">新增合同</button>
+          </div>
+        </div>
+        <table class="table" id="contractTable">
+          <thead>
+            <tr>
+              <th>合同编号</th>
+              <th>店铺名称</th>
+              <th>开始日期</th>
+              <th>到期日期</th>
+              <th class="num">月租金（元）</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="contractTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 数据统计 ============ -->
+    <section class="view" id="view-stats" hidden>
+      <div class="card block">
+        <div class="section-title">楼层分布</div>
+        <div id="floorStats"></div>
+      </div>
+      <div class="card block">
+        <div class="section-title">经营状态占比</div>
+        <div id="statusStats"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ 店铺弹窗 ============ -->
+<div class="modal-mask" id="shopModal" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <span id="shopModalTitle">新增店铺</span>
+      <span class="modal-close" data-close="shopModal">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-item">
+          <label>店铺名称 <i>*</i></label>
+          <input id="f_name" placeholder="请输入店铺名称">
+          <div class="err" id="e_name"></div>
+        </div>
+        <div class="form-item">
+          <label>铺位号 <i>*</i></label>
+          <input id="f_code" placeholder="如 3F-021">
+          <div class="err" id="e_code"></div>
+        </div>
+        <div class="form-item">
+          <label>楼层 <i>*</i></label>
+          <select id="f_floor">
+            <option value="1F">1F</option>
+            <option value="2F">2F</option>
+            <option value="3F">3F</option>
+            <option value="B1">B1</option>
+          </select>
+          <div class="err" id="e_floor"></div>
+        </div>
+        <div class="form-item">
+          <label>面积（㎡） <i>*</i></label>
+          <input type="number" id="f_area" min="0" value="0">
+          <div class="err" id="e_area"></div>
+        </div>
+        <div class="form-item">
+          <label>月租金（元） <i>*</i></label>
+          <input type="number" id="f_rent" min="0" step="100" value="0">
+          <div class="err" id="e_rent"></div>
+        </div>
+        <div class="form-item">
+          <label>经营状态 <i>*</i></label>
+          <select id="f_status">
+            <option value="营业中">营业中</option>
+            <option value="空置">空置</option>
+            <option value="装修中">装修中</option>
+            <option value="已退租">已退租</option>
+          </select>
+          <div class="err" id="e_status"></div>
+        </div>
+        <div class="form-item">
+          <label>负责人 <i>*</i></label>
+          <input id="f_manager" placeholder="请输入负责人">
+          <div class="err" id="e_manager"></div>
+        </div>
+        <div class="form-item">
+          <label>联系电话 <i>*</i></label>
+          <input id="f_phone" placeholder="请输入联系电话">
+          <div class="err" id="e_phone"></div>
+        </div>
+        <div class="form-item full">
+          <label>店铺 Logo</label>
+          <div class="upload-row">
+            <img id="f_logoPreview" class="logo-preview" alt="" hidden>
+            <label class="btn small">
+              <span id="f_logoBtnText">上传 Logo</span>
+              <input type="file" id="f_logoFile" accept="image/*" hidden>
+            </label>
+            <button class="btn link danger" id="f_logoRemove" hidden>移除</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close="shopModal">取消</button>
+      <button class="btn primary" id="btnSaveShop">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 合同弹窗 ============ -->
+<div class="modal-mask" id="contractModal" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <span id="contractModalTitle">新增合同</span>
+      <span class="modal-close" data-close="contractModal">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-item">
+          <label>合同编号 <i>*</i></label>
+          <input id="c_contractNo" placeholder="如 HT-2026-001">
+          <div class="err" id="ec_contractNo"></div>
+        </div>
+        <div class="form-item">
+          <label>店铺名称 <i>*</i></label>
+          <input id="c_shopName" placeholder="请输入店铺名称">
+          <div class="err" id="ec_shopName"></div>
+        </div>
+        <div class="form-item">
+          <label>开始日期 <i>*</i></label>
+          <input type="date" id="c_startDate">
+          <div class="err" id="ec_startDate"></div>
+        </div>
+        <div class="form-item">
+          <label>到期日期 <i>*</i></label>
+          <input type="date" id="c_endDate">
+          <div class="err" id="ec_endDate"></div>
+        </div>
+        <div class="form-item">
+          <label>月租金（元） <i>*</i></label>
+          <input type="number" id="c_monthlyRent" min="0" step="100" value="0">
+          <div class="err" id="ec_monthlyRent"></div>
+        </div>
+        <div class="form-item">
+          <label>合同状态 <i>*</i></label>
+          <select id="c_status">
+            <option value="履行中">履行中</option>
+            <option value="即将到期">即将到期</option>
+            <option value="已到期">已到期</option>
+            <option value="已终止">已终止</option>
+          </select>
+          <div class="err" id="ec_status"></div>
+        </div>
+        <div class="form-item full">
+          <label>合同附件</label>
+          <div class="upload-row">
+            <label class="btn small">
+              <span id="c_fileBtnText">上传附件</span>
+              <input type="file" id="c_fileInput" hidden>
+            </label>
+            <button class="btn small" id="c_fileDownload" hidden>下载</button>
+            <button class="btn link danger" id="c_fileRemove" hidden>移除</button>
+            <span class="file-name" id="c_fileName"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close="contractModal">取消</button>
+      <button class="btn primary" id="btnSaveContract">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 确认框 -->
+<div class="modal-mask" id="confirmModal" hidden>
+  <div class="modal confirm">
+    <div class="modal-header">
+      <span id="confirmTitle">提示</span>
+    </div>
+    <div class="modal-body"><p id="confirmMessage"></p></div>
+    <div class="modal-footer">
+      <button class="btn" id="confirmCancel">取消</button>
+      <button class="btn primary" id="confirmOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 轻提示容器 -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/lib/axios.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/contract.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

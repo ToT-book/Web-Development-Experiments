@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+.npm-cache/
+
+# 构建产物
+target/
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 日志与临时文件
+*.log
+*.err
+*.tmp
+*.bak
+
+# 上传目录（保留占位文件）
+uploads/*
+!uploads/.gitkeep
+
+# 系统
+.DS_Store
+Thumbs.db

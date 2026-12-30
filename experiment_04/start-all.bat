@@ -1,0 +1,32 @@
+@echo off
+title Mall Shop Management - Launcher
+
+echo ==========================================
+echo   Mall Shop Management System
+echo ==========================================
+echo.
+
+if not exist "target\mall-shop-backend-1.0.0.jar" (
+    echo [ERROR] Backend jar not found: target\mall-shop-backend-1.0.0.jar
+    echo         Run "mvn package" in this folder first.
+    echo.
+    pause
+    exit /b 1
+)
+
+echo [1/2] Starting backend (port 8080) ...
+start "mall-shop-backend" cmd /k "%USERPROFILE%\.jdks\openjdk-25.0.1\bin\java.exe -jar target\mall-shop-backend-1.0.0.jar"
+
+echo       Waiting for backend to start (about 15s) ...
+timeout /t 15 /nobreak >nul
+
+echo [2/2] Starting frontend (npm run dev) ...
+start "mall-shop-frontend" cmd /k "cd /d %~dp0..\experiment_03 && npm run dev"
+
+echo.
+echo ==========================================
+echo   Done! Open in browser: http://localhost:5173
+echo   Close the two windows to stop.
+echo ==========================================
+echo.
+pause

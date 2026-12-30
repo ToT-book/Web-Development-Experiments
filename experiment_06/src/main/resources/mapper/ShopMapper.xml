@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+  店铺 Mapper 映射文件（接口方式 + 动态 SQL）
+  展示 MyBatis 动态 SQL 标签：<where>、<if>、<set>、<foreach>
+-->
+<mapper namespace="com.mall.mapper.ShopMapper">
+
+    <!-- 分页 + 条件查询：<where> 自动处理 WHERE 前缀，<if> 按条件动态拼接 -->
+    <select id="selectPage" resultType="Shop">
+        SELECT * FROM t_shop
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="code != null and code != ''">
+                AND code LIKE CONCAT('%', #{code}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY id ASC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <!-- 同条件统计总数（分页用） -->
+    <select id="count" resultType="long">
+        SELECT COUNT(*) FROM t_shop
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="code != null and code != ''">
+                AND code LIKE CONCAT('%', #{code}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据主键查询 -->
+    <select id="selectById" resultType="Shop">
+        SELECT * FROM t_shop WHERE id = #{id}
+    </select>
+
+    <!-- 新增：useGeneratedKeys 回填自增主键到 id 属性 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_shop (name, code, floor, area, rent, status, manager, phone, img)
+        VALUES (#{name}, #{code}, #{floor}, #{area}, #{rent}, #{status}, #{manager}, #{phone}, #{img})
+    </insert>
+
+    <!-- 修改：<set> 自动处理 SET 前缀与逗号，<if> 只更新非空字段 -->
+    <update id="update">
+        UPDATE t_shop
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="code != null">code = #{code},</if>
+            <if test="floor != null">floor = #{floor},</if>
+            <if test="area != null">area = #{area},</if>
+            <if test="rent != null">rent = #{rent},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="manager != null">manager = #{manager},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="img != null">img = #{img},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除单条 -->
+    <delete id="deleteById">
+        DELETE FROM t_shop WHERE id = #{id}
+    </delete>
+
+    <!-- 批量删除：<foreach> 遍历 id 列表生成 IN (...) -->
+    <delete id="deleteByIds">
+        DELETE FROM t_shop WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 统计类查询 -->
+    <select id="countByStatus" resultType="long">
+        SELECT COUNT(*) FROM t_shop WHERE status = #{status}
+    </select>
+
+    <select id="countByFloor" resultType="long">
+        SELECT COUNT(*) FROM t_shop WHERE floor = #{floor}
+    </select>
+
+    <select id="sumRent" resultType="long">
+        SELECT COALESCE(SUM(rent), 0) FROM t_shop
+    </select>
+
+    <select id="countTotal" resultType="long">
+        SELECT COUNT(*) FROM t_shop
+    </select>
+
+    <select id="countByCode" resultType="int">
+        SELECT COUNT(*) FROM t_shop WHERE code = #{code}
+    </select>
+
+</mapper>
